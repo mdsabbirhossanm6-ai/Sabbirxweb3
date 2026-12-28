@@ -4,101 +4,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SabbirXWeb3 | Unlock Link</title>
+<title>SabbirXWeb3 | Unlock</title>
 
 <style>
 *{box-sizing:border-box}
 
 body{
 margin:0;
-padding:30px 18px;
+padding:25px 16px;
 background:#f8f7f5;
 color:#111;
 font-family:Arial,sans-serif;
 }
 
-.container{
-max-width:650px;
-margin:auto;
-}
+.container{max-width:600px;margin:auto}
 
 .brand{
-font-size:20px;
+font-size:21px;
 font-weight:bold;
-margin-bottom:65px;
+margin-bottom:60px;
 }
 
 .logo{
-display:inline-block;
 background:#111;
 color:white;
-padding:13px;
-border-radius:14px;
-margin-right:12px;
+padding:12px;
+border-radius:12px;
+margin-right:10px;
 }
 
 .tag{
 background:#111;
 color:white;
 padding:10px 15px;
-border-radius:12px;
+border-radius:10px;
 display:inline-block;
 margin-bottom:25px;
 }
 
 h1{
-font-size:65px;
+font-size:58px;
 letter-spacing:-3px;
 line-height:1;
-margin:0;
 }
 
 h1 span{color:#bd5d52}
 
 .subtitle{
 color:#777;
-font-size:20px;
-margin:25px 0 40px;
+font-size:19px;
+margin:25px 0 35px;
 }
 
 .card{
 background:#eeedea;
+padding:28px;
+border-radius:25px;
 border:1px solid #ddd;
-border-radius:28px;
-padding:30px;
 }
 
 .step{
 color:#777;
 font-size:14px;
-margin-bottom:35px;
+margin-bottom:25px;
 }
 
-h2{
-font-size:36px;
-letter-spacing:-1px;
-}
+h2{font-size:32px}
 
-p{line-height:1.6}
+p{line-height:1.6;color:#555}
 
 input{
 width:100%;
-padding:22px;
+padding:18px;
 border:1px solid #ddd;
-border-radius:20px;
+border-radius:15px;
 font-size:16px;
 }
 
 button{
 width:100%;
-padding:22px;
+padding:19px;
+margin-top:17px;
 background:#111;
 color:white;
 border:0;
-border-radius:20px;
-font-size:19px;
+border-radius:15px;
+font-size:18px;
 font-weight:bold;
-margin-top:18px;
 cursor:pointer;
 }
 
@@ -106,21 +98,21 @@ button:hover{background:#333}
 
 .hidden{display:none}
 
+.follow{
+background:#1d9bf0;
+}
+
 .footer{
 text-align:center;
 color:#888;
-margin-top:35px;
+margin-top:30px;
 font-size:14px;
-}
-
-@media(max-width:500px){
-h1{font-size:50px}
-.card{padding:23px}
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <div class="brand">
@@ -128,44 +120,71 @@ h1{font-size:50px}
 SabbirXWeb3
 </div>
 
-<div class="tag">↗ CREATOR LINKS</div>
+<div class="tag">🔓 LINK ACCESS</div>
 
 <h1>Unlock<br><span>your link.</span></h1>
 
 <div class="subtitle">
-Complete the steps below to access my shared link.
+Complete all steps to access ChatGPT.
 </div>
+
+<!-- STEP 1 -->
 
 <div class="card" id="step1">
 
-<div class="step">STEP 1 OF 2</div>
+<div class="step">STEP 1 OF 3</div>
 
 <h2>Drop an X post link</h2>
 
-<p>
-Paste a public X post link below to continue.
-</p>
+<p>Paste any public X post link to continue.</p>
 
 <input id="post"
-placeholder="https://x.com/username/status/...">
+placeholder="https://x.com/user/status/...">
 
-<button onclick="continuePage()">Continue →</button>
+<button onclick="nextStep()">Continue →</button>
 
 <p id="error" style="color:red"></p>
 
 </div>
 
+<!-- STEP 2 -->
+
 <div class="card hidden" id="step2">
 
-<div class="step">STEP 2 OF 2</div>
+<div class="step">STEP 2 OF 3</div>
 
-<h2>Your link is ready!</h2>
+<h2>Follow my X account</h2>
 
 <p>
-Your destination link is ready. Click below to open ChatGPT.
+Follow <b>@SabbirXWeb3</b> to support me and unlock your next step.
 </p>
 
-<button onclick="openLink()">Open ChatGPT ↗</button>
+<button class="follow"
+onclick="followMe()">
+Follow @SabbirXWeb3 ↗
+</button>
+
+<button onclick="finishFollow()">
+I Followed → Continue
+</button>
+
+<p id="followmsg"></p>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="card hidden" id="step3">
+
+<div class="step">STEP 3 OF 3</div>
+
+<h2>Link unlocked!</h2>
+
+<p>You completed all the steps. Open ChatGPT below.</p>
+
+<button onclick="openChatGPT()">
+Open ChatGPT ↗
+</button>
 
 </div>
 
@@ -177,7 +196,7 @@ Made with ♥ by SabbirXWeb3
 
 <script>
 
-function continuePage(){
+function nextStep(){
 
 let link=document.getElementById("post").value.trim();
 
@@ -190,12 +209,24 @@ return;
 }
 
 document.getElementById("step1").classList.add("hidden");
-
 document.getElementById("step2").classList.remove("hidden");
 
 }
 
-function openLink(){
+function followMe(){
+
+window.open("https://x.com/SabbirXWeb3","_blank");
+
+}
+
+function finishFollow(){
+
+document.getElementById("step2").classList.add("hidden");
+document.getElementById("step3").classList.remove("hidden");
+
+}
+
+function openChatGPT(){
 
 window.open("https://chatgpt.com/","_blank");
 
